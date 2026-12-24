@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ViAR</string>
+    <string name="mode_all_targets">All Targets</string>
+    <string name="mode_qr">QR Mode</string>
+    <string name="status_initializing">Loading offline AR targets…</string>
+    <string name="status_ready_all">Point camera at target image</string>
+    <string name="status_ready_qr">Scan a mapped QR code</string>
+    <string name="status_target_locked">Target locked: %1$s — aim at its photo</string>
+    <string name="status_tracking">Playing: %1$s</string>
+    <string name="status_paused">Paused: %1$s</string>
+    <string name="status_qr_unknown">Unknown QR code (not in offline registry)</string>
+    <string name="status_camera_needed">Camera permission is required for offline AR.</string>
+    <string name="status_camera_settings">Camera permission is turned off. Enable it in App Settings to use ViAR.</string>
+    <string name="grant_camera">Allow Camera</string>
+    <string name="open_settings">Open Settings</string>
+    <string name="clear_filter">Clear</string>
+    <string name="play_pause">Play or pause</string>
+    <string name="replay">Replay</string>
+    <string name="toggle_audio">Toggle audio</string>
+</resources>

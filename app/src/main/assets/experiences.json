@@ -1,0 +1,14 @@
+{
+  "experiences": [
+    {
+      "id": "demo_1",
+      "title": "Sample Experience 1",
+      "qrCode": "OFFLINE-AR:demo_1",
+      "imageAsset": "targets/image_1.png",
+      "videoAsset": "videos/video_1.mp4",
+      "loop": true,
+      "physicalWidthMeters": 0.20,
+      "transparentSideBySide": false
+    }
+  ]
+}

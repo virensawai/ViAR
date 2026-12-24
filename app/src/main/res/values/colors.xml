@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hud_bg">#B311151B</color>
+    <color name="hud_stroke">#33FFFFFF</color>
+    <color name="accent">#22C55E</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#CBD5E1</color>
+    <color name="status_idle">#94A3B8</color>
+    <color name="status_tracking">#22C55E</color>
+    <color name="status_qr">#38BDF8</color>
+    <color name="status_warn">#F59E0B</color>
+    <color name="black">#000000</color>
+    <color name="ic_launcher_background">#000514</color>
+</resources>
