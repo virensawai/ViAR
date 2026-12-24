@@ -19,6 +19,16 @@ class BackgroundRenderer {
 
     private val quadCoords: FloatBuffer = createFloatBuffer(QUAD_COORDS)
     private val quadTexCoords: FloatBuffer = createFloatBuffer(FloatArray(8))
+    private var hasValidTexCoords = false
+
+    fun copyTexCoordsTo(dest: FloatArray): Boolean {
+        if (!hasValidTexCoords || dest.size < 8) return false
+        val savedPos = quadTexCoords.position()
+        quadTexCoords.position(0)
+        quadTexCoords.get(dest, 0, 8)
+        quadTexCoords.position(savedPos)
+        return true
+    }
 
     fun createOnGlThread() {
         val textures = IntArray(1)
@@ -55,13 +65,14 @@ class BackgroundRenderer {
     }
 
     fun draw(frame: Frame) {
-        if (frame.hasDisplayGeometryChanged()) {
+        if (frame.hasDisplayGeometryChanged() || !hasValidTexCoords) {
             frame.transformCoordinates2d(
                 Coordinates2d.OPENGL_NORMALIZED_DEVICE_COORDINATES,
                 quadCoords,
                 Coordinates2d.TEXTURE_NORMALIZED,
                 quadTexCoords
             )
+            hasValidTexCoords = true
         }
         if (frame.timestamp == 0L) return
 

@@ -11,7 +11,11 @@ data class ArExperience(
     val imageAsset: String,
     val videoAsset: String,
     val loop: Boolean = true,
-    val physicalWidthMeters: Float = 0.20f,
+    /**
+     * Optional real-world width in meters for fixed, measured prints.
+     * Leave null so ARCore auto-estimates the actual size of any printed or on-screen target.
+     */
+    val physicalWidthMeters: Float? = null,
     val transparentSideBySide: Boolean = false
 )
 
@@ -70,8 +74,14 @@ class ExperienceRegistry(val experiences: List<ArExperience>) {
                 val imageAsset = obj.getString("imageAsset").trim()
                 val videoAsset = obj.getString("videoAsset").trim()
                 val loop = obj.optBoolean("loop", true)
-                val widthMeters = obj.optDouble("physicalWidthMeters", 0.20).toFloat()
-                    .coerceAtLeast(0.01f)
+                val widthMeters = if (
+                    obj.has("physicalWidthMeters") && !obj.isNull("physicalWidthMeters")
+                ) {
+                    val raw = obj.optDouble("physicalWidthMeters", Double.NaN)
+                    if (raw.isFinite() && raw > 0.0) raw.toFloat() else null
+                } else {
+                    null
+                }
                 val transparentSideBySide = obj.optBoolean("transparentSideBySide", false)
 
                 list.add(

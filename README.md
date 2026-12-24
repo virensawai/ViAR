@@ -1,6 +1,6 @@
 # ViAR
 
-Clean-room, **100% offline** Android AR application (`com.viren.offlinearviewer`, display name **ViAR**).
+Offline Android AR application (`com.viren.offlinearviewer`, display name **ViAR**).
 
 - **Zero network permissions:** `INTERNET` and `ACCESS_NETWORK_STATE` are explicitly stripped at manifest merge time (`tools:node="remove"`).
 - **Preloaded assets:** Images and videos live uncompressed inside `app/src/main/assets/` and stream directly via `AssetFileDescriptor` with zero first-run extraction delay.
@@ -24,13 +24,13 @@ Clean-room, **100% offline** Android AR application (`com.viren.offlinearviewer`
       "imageAsset": "targets/image_1.png",
       "videoAsset": "videos/video_1.mp4",
       "loop": true,
-      "physicalWidthMeters": 0.20,
       "transparentSideBySide": false
     }
   ]
 }
 ```
 
+- `physicalWidthMeters` is optional — omit it (recommended) so ARCore automatically estimates the target image's actual size across screens and prints of any scale. Only set it when targeting a single fixed, physically measured print (e.g. `"physicalWidthMeters": 0.15`).
 - Set `"transparentSideBySide": true` for side-by-side alpha-masked videos (left half RGB, right half alpha mask).
 - Generate a QR code containing either `"qrCode"` (e.g. `OFFLINE-AR:demo_1`), the `"id"` (`demo_1`), or any URL containing `?id=demo_1` to use **QR Mode**.
 

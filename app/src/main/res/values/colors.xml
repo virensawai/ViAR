@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="hud_bg">#B311151B</color>
-    <color name="hud_stroke">#33FFFFFF</color>
-    <color name="accent">#22C55E</color>
+    <color name="accent">#38BDF8</color>
     <color name="text_primary">#F8FAFC</color>
-    <color name="text_secondary">#CBD5E1</color>
-    <color name="status_idle">#94A3B8</color>
-    <color name="status_tracking">#22C55E</color>
-    <color name="status_qr">#38BDF8</color>
-    <color name="status_warn">#F59E0B</color>
-    <color name="black">#000000</color>
+    <color name="text_secondary">#B8C7DC</color>
+
+    <color name="status_idle">#38BDF8</color>
+    <color name="status_init">#94A3B8</color>
+    <color name="status_tracking">#34D399</color>
+    <color name="status_qr">#7DD3FC</color>
+    <color name="status_warn">#FBBF24</color>
+    <color name="status_muted">#FDA4AF</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="splash_bg">#04060B</color>
     <color name="ic_launcher_background">#000514</color>
 </resources>
